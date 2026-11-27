@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitor — código e moda</title>
+<meta name="description" content="Portfólio do Vitor, 16 anos, estudante de Desenvolvimento de Sistemas na ETEC e apaixonado por moda.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👟</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f0ec; --ink:#16162a; --blue:#1d3bff; --pink:#ff9ecb; --red:#ff2a3d;
+  --bg:var(--paper); --fg:var(--ink); --accent:var(--pink); --line:rgba(22,22,42,.18);
+  --display:"Instrument Serif",Georgia,serif; --body:"Bricolage Grotesque",system-ui,sans-serif;
+  --dw:400; --dstyle:italic; --radius:2px;
+}
+[data-mode="code"]{
+  --bg:#0a0e2a; --fg:#e9ecff; --accent:#4d6bff; --line:rgba(233,236,255,.2);
+  --display:"Space Mono",ui-monospace,monospace; --dw:700; --dstyle:normal; --radius:0;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.6;transition:background .5s,color .5s;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);font-style:var(--dstyle);line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:1.5rem}
+[data-mode="code"] h1,[data-mode="code"] h2{letter-spacing:-.06em}
+section{padding:6rem 0;border-top:1px solid var(--line)}
+p{max-width:62ch}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:64px}
+nav .logo{font-family:var(--display);font-style:var(--dstyle);font-size:1.6rem;text-decoration:none}
+nav ul{display:flex;gap:1.4rem;list-style:none;padding:0}
+nav ul a{text-decoration:none;font-size:.95rem;opacity:.75}
+nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.switch{display:flex;border:1.5px solid var(--fg);border-radius:99px;padding:3px;background:none;cursor:pointer;font:600 .85rem var(--body);color:var(--fg)}
+.switch span{padding:.3rem .8rem;border-radius:99px;transition:.3s}
+[data-mode="moda"] .switch .m, [data-mode="code"] .switch .c{background:var(--fg);color:var(--bg)}
+@media(max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:calc(100svh - 64px);display:flex;align-items:center;border:0;padding:3rem 0;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(5.5rem,24vw,19rem);margin-left:-.04em;cursor:default}
+.hero h1 span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .25s}
+.hero h1 span:hover{transform:translateY(-.08em) rotate(-6deg);color:var(--accent)}
+.hero .sub{display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:end;justify-content:space-between;margin-top:1.5rem}
+.hero .sub p{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.35}
+.rot{display:inline-block;min-width:7ch;border-bottom:3px solid var(--accent);font-family:var(--display);font-style:var(--dstyle)}
+.btn{display:inline-block;padding:.9rem 1.5rem;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:600;border-radius:99px;transition:transform .2s,background .2s}
+[data-mode="code"] .btn{border-radius:0}
+.btn:hover{transform:scale(1.05) rotate(-1.5deg);background:var(--accent);color:#16162a}
+
+/* destaque */
+.feature{background:var(--ink);color:#f3f0ec;border:0}
+[data-mode="code"] .feature{background:#04061a}
+.feature h2{color:#fff}
+.feature .intro{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:3rem}
+.feature .intro p{opacity:.8}
+@media(max-width:800px){.feature .intro{grid-template-columns:1fr}}
+.viewer{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3rem;align-items:center}
+@media(max-width:800px){.viewer{grid-template-columns:1fr}}
+.stage{position:relative;aspect-ratio:3/4;max-height:80vh;margin-inline:auto;width:100%;cursor:zoom-in;perspective:900px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .6s;border-radius:var(--radius)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage .tilt{position:absolute;inset:0;transition:transform .15s}
+.caption h3{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:1rem}
+.caption p{opacity:.85;min-height:6.5em}
+.thumbs{display:flex;gap:.8rem;margin:2rem 0 1.2rem}
+.thumbs button{width:72px;aspect-ratio:3/4;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.5;transition:.25s;border-radius:var(--radius);overflow:hidden}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button[aria-current="true"]{opacity:1;border-color:var(--pink);transform:translateY(-6px)}
+.arrows{display:flex;gap:.6rem}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #f3f0ec;background:none;color:#f3f0ec;font-size:1.2rem;cursor:pointer;transition:.2s}
+.arrows button:hover{background:#f3f0ec;color:var(--ink)}
+.hint{font-size:.85rem;opacity:.55;margin-top:1rem}
+
+/* historia */
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:4rem;align-items:start}
+@media(max-width:800px){.story{grid-template-columns:1fr}}
+.photos{position:sticky;top:90px;aspect-ratio:3/4;max-width:430px;width:100%}
+@media(max-width:800px){.photos{position:relative;top:0;margin-inline:auto}}
+.photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--radius);transition:transform .6s cubic-bezier(.2,.9,.3,1),opacity .4s;box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.photos img:nth-child(1){transform:rotate(-5deg) translate(-4%,2%)}
+.photos img:nth-child(2){transform:rotate(4deg) translate(5%,-1%)}
+.photos img:nth-child(3){transform:rotate(-1deg)}
+.photos img.front{z-index:3;transform:rotate(0) scale(1.03)}
+.photos img:not(.front){filter:saturate(.8) brightness(.9)}
+.lead{font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.35;margin-bottom:2.5rem}
+.steps{list-style:none;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line);padding:1.5rem 0;cursor:pointer;transition:padding .3s,opacity .3s;opacity:.55}
+.steps li.active,.steps li:hover{opacity:1;padding-left:1rem}
+.steps li.active{border-left:4px solid var(--accent)}
+.steps b{font-family:var(--display);font-style:var(--dstyle);font-weight:var(--dw);font-size:1.9rem;display:block;margin-bottom:.3rem}
+
+/* ideias */
+.ideas{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem}
+@media(max-width:800px){.ideas{grid-template-columns:1fr}}
+details{border-top:1px solid var(--line);padding:1.2rem 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--display);font-style:var(--dstyle);font-weight:var(--dw);font-size:1.7rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:.8rem;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.chips button{font:600 .95rem var(--body);padding:.5rem 1rem;border-radius:99px;border:1.5px solid var(--fg);background:none;color:var(--fg);cursor:pointer;transition:.2s}
+[data-mode="code"] .chips button{border-radius:0}
+.chips button:hover,.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#16162a}
+#chipOut{margin-top:1rem;min-height:3.2em;font-family:var(--display);font-style:var(--dstyle);font-size:1.4rem;line-height:1.2}
+
+/* contato */
+.contact{text-align:center;padding:8rem 0}
+.contact h2{font-size:clamp(3rem,11vw,9rem)}
+.contact p{margin:0 auto 2rem}
+.links{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+footer{padding:2rem 0;border-top:1px solid var(--line);font-size:.9rem;opacity:.7;text-align:center}
+
+/* lightbox */
+dialog{border:0;background:rgba(5,5,15,.94);width:100vw;height:100vh;max-width:none;max-height:none;padding:1.5rem;color:#fff}
+dialog::backdrop{background:transparent}
+dialog img{margin:auto;max-height:90vh;object-fit:contain;height:100%;width:auto}
+dialog button{position:fixed;top:1rem;right:1.2rem;background:#fff;color:#000;border:0;border-radius:50%;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body data-mode="moda">
+<header><div class="wrap"><nav>
+  <a class="logo" href="#topo">vitor</a>
+  <ul><li><a href="#destaque">código × moda</a></li><li><a href="#historia">minha história</a></li><li><a href="#ideias">ideias</a></li><li><a href="#contato">contato</a></li></ul>
+  <button class="switch" id="modeBtn" aria-label="Alternar entre modo moda e modo código"><span class="m">moda</span><span class="c">código</span></button>
+</nav></div></header>
+
+<main id="topo">
+<section class="hero"><div class="wrap">
+  <h1 id="name" aria-label="Vitor">Vitor</h1>
+  <div class="sub">
+    <p>16 anos. Estudante de Desenvolvimento de Sistemas.<br>Contando histórias com <span class="rot" id="rot">uma camiseta</span>.</p>
+    <a class="btn" href="#destaque">Ver o trabalho</a>
+  </div>
+</div></section>
+
+<section class="feature" id="destaque"><div class="wrap">
+  <div class="intro">
+    <h2>Código × moda</h2>
+    <p>Tecnologia e moda parecem mundos separados. Nestas fotos eu junto os dois: edição, escala, ponto de vista e uma boa roupa. Clique na imagem para ampliar e use as setas do teclado para navegar.</p>
+  </div>
+  <div class="viewer">
+    <div class="stage" id="stage" tabindex="0" role="button" aria-label="Ampliar imagem">
+      <div class="tilt" id="tilt">
+        <img src="img/ia.jpg" alt="Vitor encostado em um muro sob luz vermelha, ao lado de um tênis gigante" class="on">
+        <img src="img/ia2.jpg" alt="Vitor segurando um celular cuja tela mostra ele mesmo pendurado em uma escada" loading="lazy">
+        <img src="img/ia3.jpg" alt="Vitor numa escada de metrô com um personagem de anime gigante apontando para ele" loading="lazy">
+      </div>
+    </div>
+    <div class="caption">
+      <h3 id="capT">Escala</h3>
+      <p id="capP">Um tênis do tamanho de uma parede e a luz vermelha da cidade. A peça deixa de ser acessório e vira cenário.</p>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Próxima">→</button></div>
+      <p class="hint">Passe o mouse na foto para ver o efeito 3D.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="historia"><div class="wrap story">
+  <div class="photos" id="photos" aria-label="Fotos do Vitor (clique para trocar)">
+    <img src="img/eu.jpg" alt="Selfie do Vitor com cabelo descolorido e corrente prata" loading="lazy">
+    <img src="img/eu2.jpg" alt="Vitor de boné marrom, olhando para baixo, com céu azul ao fundo" loading="lazy">
+    <img src="img/eu3.jpg" alt="Vitor com tranças loiras diante de uma parede azul" class="front" loading="lazy">
+  </div>
+  <div>
+    <h2>Minha história</h2>
+    <p class="lead">Eu sou o Vitor, tenho 16 anos e estudo Desenvolvimento de Sistemas na ETEC Doutora Maria Augusta Saraiva.</p>
+    <ol class="steps" id="steps">
+      <li class="active" data-i="0"><b>Quadra</b>Desde pequeno me interesso por esporte. Joguei basquete por muito tempo e participei de competições pela minha escola.</li>
+      <li data-i="1"><b>Moda</b>Hoje meu foco é a moda. Ela me inspira por ir além do jeito de vestir: dá para contar uma história inteira com uma camiseta.</li>
+      <li data-i="2"><b>Código</b>Tudo o que aprendo no curso técnico pode me ajudar nesse ramo. Fiz trabalhos sobre tecnologia, ampliei meu repertório e sinto que consigo mesclar as duas coisas.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="ideias"><div class="wrap ideas">
+  <div>
+    <h2>Onde os dois se encontram</h2>
+    <p>Algumas direções que quero explorar misturando o que aprendo na escola com o que amo vestir. Clique para abrir.</p>
+    <div class="chips" id="chips" role="group" aria-label="Escolha um interesse"></div>
+    <p id="chipOut" aria-live="polite">Escolha um interesse para ver uma ideia.</p>
+  </div>
+  <div>
+    <details><summary>Lookbooks na web</summary><p>Sites e páginas interativas para mostrar coleções, looks e fotos de um jeito que revista nenhuma consegue.</p></details>
+    <details><summary>Roupa que conta história</summary><p>Estampas e etiquetas que levam a uma página: a camiseta vira o começo de uma narrativa digital.</p></details>
+    <details><summary>Marca pessoal</summary><p>Criar a identidade visual e o site de um projeto próprio de moda, do zero.</p></details>
+    <details><summary>Sistemas para o dia a dia</summary><p>Ferramentas simples, como catálogo, estoque ou pedidos, para quem faz moda de forma independente.</p></details>
+  </div>
+</div></section>
+
+<section class="contact" id="contato"><div class="wrap">
+  <h2>Vamos criar algo?</h2>
+  <p>Quer trocar ideia sobre moda, tecnologia ou projetos juntos? Me chama.</p>
+  <div class="links">
+    <a class="btn" href="https://instagram.com/SEU_USUARIO" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" href="https://github.com/SEU_USUARIO" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="mailto:seu@email.com">E-mail</a>
+  </div>
+</div></section>
+</main>
+<footer>Feito pelo Vitor, em São Paulo.</footer>
+
+<dialog id="lb"><button id="lbClose" aria-label="Fechar">✕</button><img id="lbImg" alt=""></dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const body=document.body;
+
+/* modo código / moda */
+try{const m=localStorage.getItem("mode");if(m)body.dataset.mode=m}catch(e){}
+$("#modeBtn").onclick=()=>{
+  body.dataset.mode=body.dataset.mode==="moda"?"code":"moda";
+  try{localStorage.setItem("mode",body.dataset.mode)}catch(e){}
+  buildName();
+};
+
+/* nome em letras interativas */
+function buildName(){$("#name").innerHTML=[..."Vitor"].map(c=>`<span aria-hidden="true">${c}</span>`).join("")}
+buildName();
+
+/* palavra que gira */
+const words=["uma camiseta","um tênis","uma linha de código","um look inteiro","uma ideia"];
+let wi=0;setInterval(()=>{wi=(wi+1)%words.length;$("#rot").textContent=words[wi]},2400);
+
+/* destaque */
+const slides=[
+ {t:"Escala",p:"Um tênis do tamanho de uma parede e a luz vermelha da cidade. A peça deixa de ser acessório e vira cenário.",src:"img/ia.jpg"},
+ {t:"Câmera dentro da câmera",p:"A tela do celular mostra outro Vitor pendurado numa escada. Edição e fotografia se misturam, e a roupa azul amarra a cena.",src:"img/ia2.jpg"},
+ {t:"Ponto de vista",p:"Do alto de uma escada de metrô, um personagem gigante aponta para quem chega. Rosa de cima a baixo, de propósito.",src:"img/ia3.jpg"}
+];
+let cur=0;const imgs=$$("#tilt img");
+slides.forEach((s,i)=>{const b=document.createElement("button");b.innerHTML=`<img src="${s.src}" alt="Miniatura: ${s.t}">`;b.onclick=()=>go(i);$("#thumbs").append(b)});
+function go(i){
+  cur=(i+slides.length)%slides.length;
+  imgs.forEach((im,k)=>im.classList.toggle("on",k===cur));
+  $$("#thumbs button").forEach((b,k)=>b.setAttribute("aria-current",k===cur));
+  $("#capT").textContent=slides[cur].t;$("#capP").textContent=slides[cur].p;
+}
+go(0);
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+addEventListener("keydown",e=>{
+  if($("#lb").open){if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);$("#lbImg").src=slides[cur].src;return}
+  const r=$("#destaque").getBoundingClientRect();
+  if(r.top<innerHeight/2&&r.bottom>innerHeight/2){if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)}
+});
+const stage=$("#stage"),tilt=$("#tilt");
+stage.addEventListener("mousemove",e=>{
+  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tilt.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg)`;
+});
+stage.addEventListener("mouseleave",()=>tilt.style.transform="");
+const open=()=>{$("#lbImg").src=slides[cur].src;$("#lbImg").alt=slides[cur].t;$("#lb").showModal()};
+stage.onclick=open;stage.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+$("#lbClose").onclick=()=>$("#lb").close();
+$("#lb").onclick=e=>{if(e.target.id==="lb")$("#lb").close()};
+
+/* história: lista troca a foto da frente */
+const photos=$$("#photos img"),steps=$$("#steps li");
+function front(i){photos.forEach((p,k)=>p.classList.toggle("front",k===i));steps.forEach((s,k)=>s.classList.toggle("active",k===i))}
+steps.forEach((s,i)=>{s.onmouseenter=()=>front(i);s.onclick=()=>front(i)});
+photos.forEach((p,i)=>p.onclick=()=>front((i+1)%photos.length));
+let sIdx=0;photos.forEach((p,i)=>{if(p.classList.contains("front"))sIdx=i});front(0);
+
+/* chips de ideias */
+const ideas={
+ "Basquete":"Uniforme de time com QR code na etiqueta que abre as estatísticas do jogador.",
+ "Streetwear":"Um lookbook interativo: clique na peça e veja como combinar de três jeitos.",
+ "Fotografia":"Séries de fotos editadas que misturam cenário real e elementos digitais, como as do destaque.",
+ "Programação":"Um site de marca pessoal feito do zero, com animações e visual próprio.",
+ "Estampas":"Camisetas cujas estampas contam uma história que continua na web."
+};
+Object.keys(ideas).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{$$("#chips button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("#chipOut").textContent=ideas[k]};
+ $("#chips").append(b)});
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$$(".intro,.viewer,.lead,.steps,.ideas>div,.contact .wrap").forEach(el=>{el.classList.add("reveal");io.observe(el)});
+</script>
+</body>
+</html>
